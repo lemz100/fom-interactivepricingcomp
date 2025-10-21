@@ -1,3 +1,240 @@
 #root {
-  
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-top {
+    display: flex;
+    flex-direction: column;
+    height: calc(400px + 5vw);
+    align-items: center;
+    align-self: stretch;
+    border-bottom-left-radius: 100px;
+    background: url(./assets/images/bg-pattern.svg) no-repeat;
+    background-size: cover;
+    .content {
+        position: relative;
+        display: flex;
+        height: 145px;
+        margin-top: 3.75rem;
+        margin-inline: 1.5rem;
+        align-items: center;
+        background: url('./assets/images/pattern-circles.svg') no-repeat;
+        background-position: center;
+        .text {
+            inset: 0;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 0.5rem;
+            .title {
+                font-family: Manrope ExtraBold;
+                font-size: 1.25rem;
+                color: @darkdesblue;
+            }
+            .desc {
+                font-family: Manrope SemiBold;
+                font-size: 13px;
+                color: @grayblue_text;
+                max-width: 20ch;
+            }
+        }
+    }
+}
+
+.card {
+    margin-inline: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    width: min(100%, 540px);
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 99;
+    bottom: 10rem;
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 2rem 0;
+    box-shadow: 0 20px 30px -5px #7F89B915;
+    .top {
+        display: flex;
+        align-self: stretch;
+        flex-direction: column;
+        gap: 1.5rem;
+        .header {
+            font-family: Manrope ExtraBold;
+            font-size: 12px;
+            letter-spacing: 1.71px;
+            text-transform: uppercase;
+            color: @grayblue_text;
+            text-align: center;
+        }
+        .slider {
+            margin-inline: 1.5rem;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            input {
+                width: 100%;
+                border-radius: 5px;
+                height: 8px;
+            }
+            input::-webkit-slider-thumb {
+                width: 40px;
+                height: 40px;
+                background: url(./assets/images/icon-slider.svg) no-repeat, @cyan_sliderbg;
+                border-radius: 50%;
+                background-position: center;
+                cursor: pointer;
+                position: relative;
+                bottom: 8px;
+                filter: drop-shadow(0 15px 30px #00ffe58e);
+            }
+            input::-moz-range-thumb {
+                width: 40px;
+                height: 40px;
+                background: url(./assets/images/icon-slider.svg) no-repeat, @cyan_sliderbg;
+                border-radius: 50%;
+                cursor: pointer;
+                background-position: center;
+                position: relative;
+                bottom: 8px;
+                filter: drop-shadow(0 15px 30px #00ffe58e);
+            }
+        }
+        .pricing {
+            align-self: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            .price {
+                font-family: Manrope ExtraBold;
+                font-size: 32px;
+                letter-spacing: -0.8px;
+                text-align: right;
+                color: @darkdesblue;
+            }
+            .duration {
+                font-family: Manrope SemiBold;
+                font-size: 14px;
+                text-align: center;
+                color: @grayblue_text;
+            }
+        }
+    } 
+    .billing {
+        margin: 10px 0;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        text-align: center;
+        .monthly {
+            font-family: Manrope SemiBold;
+            font-size: 12px;
+            color: @grayblue_text;
+        }
+        .rect {
+            width: 43px;
+            height: 22px;
+            border-radius: 15px;
+            background-color: @lightgrayblue_togglebg;
+            display: flex;
+            padding-inline: 4px;
+            align-items: center;
+            cursor: pointer;
+            .oval {
+                background-color: white;
+                height: 14px;
+                width: 14px;
+                border-radius: 50%;
+            }
+        }
+        .yearly {
+            font-family: Manrope SemiBold;
+            font-size: 12px;
+            color: @grayblue_text;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            span {
+                background-color: #FEEDE8;
+                border-radius: 9.5px;
+                text-align: center;
+                color: #FF8D68;
+                font-family: Manrope ExtraBold;
+                font-size: 10px;
+                width: 41px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    }
+    .line {
+        height: 2px;
+        width: 100%;
+        background-color: #ECF0FB;
+    }
+    .features {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 8px;
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            p {
+                font-family: Manrope SemiBold;
+                font-size: 12px;
+                text-align: left;
+                margin: 0;
+                color: @grayblue_text;
+            }
+        }
+    }
+    button {
+        border-radius: 21px;
+        width: 170px;
+        height: 41px;
+        background-color: @darkdesblue;
+        font-family: Manrope ExtraBold;
+        font-size: 12px;
+        text-align: center;
+        border: none;
+        color: @paleblue_ctatxt;
+        cursor: pointer;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .card .top {
+        display: grid;
+        grid-template-areas: 
+            'pageview pricing'
+            'slider slider';
+        align-items: center;
+    }
+
+    .card .top .header {
+        grid-area: pageview;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+    .card .top .pricing {
+        grid-area: pricing;
+        justify-content: center;
+        .price {
+            font-size: 2.5rem;
+        }
+    }
+    .card .top .slider {
+        grid-area: slider;
+        margin-inline: 3rem;
+    }
 }

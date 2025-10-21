@@ -7,13 +7,23 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/** Removes browser default radio/checkbox styling - remove comment to use 
-input[type=radio], input[type=checkbox] {
+
+input[type=radio], input[type=checkbox], input[type=range] {
   appearance: none;        
   -webkit-appearance: none;  
   -moz-appearance: none;   
 }
-*/
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+} 
+input[type=range]::-moz-range-thumb {
+  appearance: none;
+  -moz-appearance: none;
+}
+
+
+/**
 
 /** Removes odd yellow line - remove comment to use
 input:focus-visible {
@@ -44,5 +54,6 @@ html, body {
 
 body {
   min-width: 320px;
+  margin: 0;
 }
 
